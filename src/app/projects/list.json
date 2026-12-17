@@ -1,5 +1,18 @@
 [
 	{
+		"name": "星落海岸",
+		"year": 2026,
+		"image": "/art/coast.webp",
+		"url": "https://lyran-notes.vercel.app/art/starfall.html",
+		"description": "在海边的夜空点亮五颗星，画出自己的星座。打开声音，听海浪和星星的旋律，等一场流星雨。",
+		"tags": [
+			"AI 插画",
+			"互动网页",
+			"Canvas",
+			"Web Audio"
+		]
+	},
+	{
 		"name": "文文RAG",
 		"year": 2026,
 		"image": "blob:https://www.gzrwgpt.icu/e73eaa12-d8c5-43a6-bf2b-8756055eada5",

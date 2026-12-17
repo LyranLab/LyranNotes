@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>星落海岸 · Lyran Notes</title>
+<meta name="description" content="在海边点亮五颗星，画出属于你的星座，听流星划过夏夜。">
+<meta name="theme-color" content="#081940">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071434;color:#fff;font-family:"Microsoft YaHei",system-ui,sans-serif;user-select:none;overflow:hidden;--edge:clamp(22px,4vw,84px);--pad:max(24px,env(safe-area-inset-top),4.8vh)}
+main,canvas,.veil{position:fixed;inset:0;width:100%;height:100%}
+main{background:url(coast.webp) 59% 50%/cover}
+canvas{touch-action:none;cursor:crosshair;outline:none}canvas:focus-visible{box-shadow:inset 0 0 0 2px white}
+.veil{pointer-events:none;background:linear-gradient(to top,rgba(3,9,30,.89),transparent 22%),radial-gradient(ellipse at 0 0,#01103199,transparent 46%),linear-gradient(#03123255,transparent 19%)}
+header,footer,.title,.veil{transition:opacity .55s}header,footer{position:fixed;left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+header{top:var(--pad)}footer{bottom:max(28px,env(safe-area-inset-bottom),5.6vh);align-items:flex-end}
+.tools,a,button,.brand,.score{display:flex;align-items:center}a,button{pointer-events:auto;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-decoration:none;font:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid #ffc893;outline-offset:4px}
+.brand{font:small-caps 16px Georgia,serif;letter-spacing:.14em;gap:12px;text-shadow:0 1px 8px #02173a}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.brand svg{width:36px;height:36px;stroke-width:1.15}.tools{gap:10px}
+button{border:1px solid #ffffff65;border-radius:24px;height:44px;min-width:44px;justify-content:center;background:#061a3955;backdrop-filter:blur(10px);transition:background .25s,opacity .4s;gap:9px}
+button:hover,button[aria-pressed=true]{background:#5273a878;border-color:#ffffffb0}
+.title{position:fixed;top:19%;left:var(--edge);pointer-events:none;text-shadow:0 3px 22px #081638a8}
+h1{margin:0 0 13px -.03em;font:400 clamp(40px,5.2vw,96px)/1.25 "Songti SC","Noto Serif CJK SC",SimSun,serif;letter-spacing:.16em}
+.en{display:flex;gap:14px;align-items:center;font:12px Georgia,serif;letter-spacing:.32em;color:#ffe4bd}
+.en:before{content:"";width:35px;border-top:1px solid}
+.score{gap:11px;font:italic 17px Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:2px;color:#ffe6c0}
+#hint{font-size:14px;line-height:1.5;letter-spacing:.1em;margin-top:10px;text-shadow:0 1px 4px #03091a}
+#reset{font-size:13px;letter-spacing:.1em;padding:0 18px}#reset svg{width:16px}
+#sound[aria-pressed=false] .wave,#sound[aria-pressed=true] .mute{display:none}
+body.quiet :is(.title,footer,.veil,.brand,#sound){opacity:0;visibility:hidden;pointer-events:none}
+body.quiet #hide{opacity:.28}body.quiet #hide:hover,body.quiet #hide:focus{opacity:1}
+body.play .title{opacity:0}#reset[hidden]{display:none}
+@media(max-width:660px){.title{top:17%}.en{font-size:10px;gap:10px}.brand{font-size:14px;gap:8px}.brand svg{width:29px}.tools{gap:8px}#hint{font-size:12px;letter-spacing:.05em;max-width:62vw}#reset{padding:0 13px}footer{bottom:max(30px,env(safe-area-inset-bottom),5vh)}}
+@media(max-height:520px){.title{top:28%}h1{font-size:36px;margin-bottom:5px}.en{font-size:10px}body{--pad:14px}footer{bottom:16px}#hint{margin-top:3px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main><canvas tabindex="0" aria-label="星落海岸。点击夜空，或按空格键放置星星。五颗星连成星座。"></canvas></main>
+<div class="veil"></div>
+<header>
+<a class="brand" href="/projects" aria-label="返回 Lyran Notes 作品集"><svg viewBox="0 0 36 36"><path d="M16 5Q17 16 25 17Q17 18 16 29Q15 18 7 17Q15 16 16 5Z" fill="#ffe2ad" stroke="none"/><ellipse cx="17" cy="18" rx="18" ry="6" transform="rotate(-34 17 18)"/><path d="M27 3v6m-3-3h6"/></svg>Lyran Notes</a>
+<div class="tools">
+<button id="sound" aria-label="开启海浪与星音" aria-pressed="false" title="开启海浪与星音"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="wave" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="mute" d="m16 10 5 5m0-5-5 5"/></svg></button>
+<button id="hide" title="隐藏界面" aria-label="隐藏界面" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></svg></button>
+</div>
+</header>
+<div class="title"><h1>星落海岸</h1><div class="en" lang="en">STARFALL COAST</div></div>
+<footer>
+<div aria-live="polite"><div class="score"><svg viewBox="0 0 24 24"><path fill="#ffdfa6" stroke="none" d="M12 0Q13 11 22 12Q13 13 12 24Q11 13 2 12Q11 11 12 0"/></svg><span id="count">00 / 05</span></div><div id="hint">轻点夜空，连起五颗星，唤来流星雨</div></div>
+<button id="reset" hidden><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>重画</button>
+</footer>
+<script src="starfall.js"></script>
+</body>
+</html>
